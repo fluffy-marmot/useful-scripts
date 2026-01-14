@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+# Usage: remember a forgotten command or remember "a forgotten command"
+# Searches your ~/.zsh_history or similar terminal history
+
+if [ $# -eq 0 ]; then
+    echo "Can you remember what you are trying to remember?"
+    exit 1
+fi
+
+# Join all arguments with spaces into a single pattern
+pattern="$*"
+
+# cut -d';' -f2- is only necessary for zsh's format of keeping history with timestamps, cut after ;
+# e.g. : 1739696384:0;git branch
+
+# this version should work better for bash history
+# grep -- "$pattern" ~/.bash_history | sort -u
+
+grep -- "$pattern" ~/.zsh_history | cut -d';' -f2- | sort -u

@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+if __name__ == "__main__":
+    """
+    A simple script to print out ansi color codes as a quick reference in the terminal
+    """
+    # Foreground (30-37 normal, 90-97 bright) and Background (40-47 normal, 100-107 bright)
+    FG_COLORS = [30 + i for i in range(8)] + [90 + i for i in range(8)]
+    BG_COLORS = [40 + i for i in range(8)] + [100 + i for i in range(8)]
+    RESET = "\033[0m"
+
+    TEXT = "Text"
+    ROW_WIDTH = 9 + (len(TEXT) + 1) * len(BG_COLORS)
+
+    print("\033[41mANSI Color Escape Codes\033[0m")
+    print("=" * ROW_WIDTH)
+
+    print(r"↓FG  →BG", end="")
+    for bg in BG_COLORS:
+        print(f"{bg:{len(TEXT) + 1}}", end="")
+    print("\n" + "-" * ROW_WIDTH)
+
+    for fg in FG_COLORS:
+        print(f" {fg:<4}\033[{fg}m{TEXT}{RESET} ", end="")
+        for bg in BG_COLORS:
+            print(f"\033[{fg};{bg}m{TEXT}{RESET} ", end="")
+        print()
+
+    print("-" * ROW_WIDTH)
+    print(r"Foreground (30-37 normal, 90-97 bright) / Background (40-47 normal, 100-107 bright) / Reset: \033[0m")
